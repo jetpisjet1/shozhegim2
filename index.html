@@ -119,18 +119,18 @@ dialog::backdrop{background:#0c0709e8}
 .row .go{padding:12px 22px}
 
 /* 5 */
-.screen{position:relative;width:min(100%,900px,calc((100dvh - 390px)*1.6));min-width:min(100%,300px);aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 0 110px #7c2f4688}
-.screen div{position:absolute;inset:0;opacity:0;overflow:hidden}
-.screen .bg{position:absolute;inset:-12%;width:124%;height:124%;filter:blur(26px) brightness(.45)}
-.screen .fg{position:absolute;inset:0;object-fit:contain}
-.screen .quad{position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:9/16;background:url(img/5.jpg) 0 0/200% 200%}
-#cap{position:absolute;left:0;right:0;bottom:0;padding:46px 18px 16px;background:linear-gradient(transparent,#000c);font:italic 500 clamp(18px,2.4vw,26px)/1.3 var(--serif);min-height:2em}
+.screen{position:relative;width:min(100%,max(210px,calc((100dvh - 262px)*.5625)));aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 0 110px #7c2f4688}
+.screen video{display:block;width:100%;height:100%;object-fit:contain}
+.screen:fullscreen{width:100%;height:100%;border:0;border-radius:0}
 #play1{position:absolute;inset:0;width:100%;display:grid;place-items:center;background:#0006;transition:opacity .4s}
 #play1 span{width:84px;height:84px;border-radius:50%;border:1px solid var(--gold);background:#1a1113cc;display:grid;place-items:center}
 #play1.off{opacity:0}
-.ctl{display:flex;align-items:center;gap:14px;width:min(100%,620px)}
-.ctl button{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none}
-.ctl span{font-variant-numeric:tabular-nums;font-size:14px;color:var(--dim)}
+.ctl{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:34px 12px 10px;background:linear-gradient(#0000,#000c);transition:opacity .4s}
+.ctl input[type=range]{order:-1;flex:1 0 100%;min-width:0;width:100%}
+.screen.play:not(:hover,:focus-within) .ctl{opacity:0}
+@media(hover:none){.screen.play:not(:focus-within) .ctl{opacity:1}}
+.ctl button{width:44px;height:44px;background:#0c070999;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none}
+.ctl span{font-variant-numeric:tabular-nums;font-size:14px;color:#fff3df}
 input[type=range]{flex:1;accent-color:var(--gold);height:32px}
 svg.ic{width:22px;height:22px;fill:var(--gold)}
 
@@ -159,8 +159,7 @@ svg.ic{width:22px;height:22px;fill:var(--gold)}
   #bento .l{grid-row:span 3}
   #yt{right:auto;left:calc(50% - 100px);bottom:12px}.yt .stage{padding-bottom:232px}
   nav{padding-left:16px}#dots button{width:20px}
-  .screen{aspect-ratio:3/4;width:min(100%,calc((100dvh - 400px)*.75))}
-  #cap{font-size:18px}
+  .screen{width:min(100%,max(210px,calc((100dvh - 312px)*.5625)))}
   .row .go{padding:12px 16px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
@@ -213,8 +212,7 @@ svg.ic{width:22px;height:22px;fill:var(--gold)}
 
 <section class="stage">
   <h2 class="big mid" tabindex="-1">Екеуміз туралы фильм</h2>
-  <div class="screen" id="screen"><p id="cap"></p><button id="play1" aria-label="Фильмді қосу"><span><svg class="ic" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></span></button></div>
-  <div class="ctl"><button id="play2" aria-label="Қосу не кідірту"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Фильм орны"><span id="time">0:00</span></div>
+  <div class="screen" id="screen"><video id="film" src="film.mp4" poster="poster.jpg" playsinline muted preload="metadata"></video><button id="play1" aria-label="Фильмді қосу"><span><svg class="ic" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></span></button><div class="ctl"><button id="play2" aria-label="Қосу не кідірту"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Фильм орны"><span id="time">0:00</span><button id="full" aria-label="Толық экранға ашу"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button></div></div>
   <button class="go" data-next>Жүрегімді тыңдау</button>
 </section>
 
@@ -267,7 +265,8 @@ const BIRTHDAY = '2026-12-25T00:00:00+05:00';
 const SONGS = [
   { name: 'Люби меня', by: 'Miyagi & Эндшпиль, Симптом', yt: 'l0ix5DSE6VI' },
   { name: 'Дәруменім', by: 'Абзал Утешов', yt: 'Vuq2gbQI1P0' },
-  { name: 'Туған күн әні', by: 'Музыкалық қобдиша', score: 0 }];
+  { name: 'Туған күн әні', by: 'Музыкалық қобдиша', score: 0 },
+  { name: 'Suretter', by: 'aidhn', yt: 'eFoyR8f29yI' }]; // соңғысы — фильмнің әні, тізімде көрінбейді
 /* ===================================================== */
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], rnd = (a, b) => a + Math.random() * (b - a);
@@ -367,7 +366,7 @@ const start = () => {
   const { yt, name, score } = SONGS[song];
   if (yt) { // YouTube-тың ресми ойнатқышы
     const f = document.createElement('iframe'); f.title = name; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.src = `https://www.youtube.com/embed/${yt}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${yt}`;
+    f.src = `https://www.youtube.com/embed/${yt}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${yt}&enablejsapi=1`;
     $('#yt').append(f); document.body.classList.add('yt'); return;
   }
   if (!ac) { ac = new (window.AudioContext || webkitAudioContext)(); bus = ac.createGain(); bus.gain.value = .55; const d = ac.createDelay(1), f = ac.createGain(); d.delayTime.value = .33; f.gain.value = .26; bus.connect(ac.destination); bus.connect(d); d.connect(f).connect(d); f.connect(ac.destination); }
@@ -378,7 +377,7 @@ const setSong = i => {
   [...$('#tracks').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('#mus').classList.toggle('on', i >= 0);
 };
 let lastSong = 0;
-$('#tracks').innerHTML = SONGS.map(() => '<button aria-pressed="false"><span class="disc"></span><span><strong></strong><small></small></span></button>').join('');
+$('#tracks').innerHTML = SONGS.slice(0, -1).map(() => '<button aria-pressed="false"><span class="disc"></span><span><strong></strong><small></small></span></button>').join('');
 [...$('#tracks').children].forEach((b, i) => {
   b.querySelector('strong').textContent = SONGS[i].name; b.querySelector('small').textContent = SONGS[i].by;
   b.onclick = () => { setSong(song === i ? -1 : i); if (song >= 0) $('#st2').textContent = SONGS[song].yt ? 'Енді қорапты түрт. Ән өзі басталмаса, бұрыштағы ойнатқышты бас' : 'Керемет таңдау! Енді қорапты түрт'; stages[1].scrollTo({ top: 9999, behavior: 'smooth' }); };
@@ -425,23 +424,22 @@ box.onclick = e => { if (e.target === box) box.close(); };
 box.onkeydown = e => { if (e.key === 'ArrowLeft') pic(pi - 1); if (e.key === 'ArrowRight') pic(pi + 1); };
 
 /* ---------- 5. Фильм ---------- */
-const FILM = [[11, 'Бәрі жартылай түскен бір суреттен басталғандай…'], [2, 'Күлкіміз кітап беттерінен де қызық еді'], [10, 'Қыс келді, бірақ бізге суық болмады'], [7, 'Мұз айдыны, түн және сенің күлімдеген жүзің'], [9, 'Қала ұйықтады, біз ояу қалдық'], [1, 'Қолың қолымда, жолымыз бір'], [5, 'Екеумізге бәрі жарасады'], [12, 'Достарымыз да қуанышымызға куә'], [4, 'Сен гүлдей жайнадың'], [13, 'Мен саған қарап қалдым'], [6, 'Сол сәтте бәрін түсіндім: менің үйім сенсің']];
-const LEN = 4.2, TOTAL = FILM.length * LEN, screen = $('#screen'), cap = $('#cap'), seek = $('#seek'); let ft = 0, on = false, prevT = 0;
-cap.insertAdjacentHTML('beforebegin', FILM.map(([n]) => `<div><img class="bg" src="img/${n}.jpg" alt="">${n === 5 ? '<span class="quad"></span>' : `<img class="fg" src="img/${n}.jpg" alt="">`}</div>`).join(''));
-const frames = $$('#screen>div'), clock = s => `${s / 60 | 0}:${String(s % 60 | 0).padStart(2, '0')}`;
-const paint = () => {
-  const i = Math.min(FILM.length - 1, ft / LEN | 0), k = ft / LEN - i;
-  frames.forEach((f, j) => {
-    f.style.opacity = j === i ? Math.min(1, k * LEN / .8) : j === i - 1 && k * LEN < .8 ? 1 : 0; f.style.zIndex = j === i ? 1 : 0;
-    if (j === i) { const e = f.lastElementChild; e.style.transform = `scale(${1 + k * .07})`; if (e.className === 'quad') e.style.backgroundPosition = ['0 0', '100% 0', '100% 100%', '0 100%'][k * LEN / .35 % 4 | 0]; }
-  });
-  cap.style.zIndex = 2; $('#play1').style.zIndex = 3; if (cap.textContent !== FILM[i][1]) cap.textContent = FILM[i][1];
-  seek.value = ft / TOTAL * 1000; $('#time').textContent = `${clock(ft)} / ${clock(TOTAL)}`;
+const film = $('#film'), seek = $('#seek'), FILM_SONG = SONGS.length - 1, clock = s => `${s / 60 | 0}:${String(s % 60 | 0).padStart(2, '0')}`;
+const tell = func => $('#yt iframe')?.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), 'https://www.youtube.com');
+const paint = () => { const d = film.duration || 0; seek.value = d ? film.currentTime / d * 1000 : 0; $('#time').textContent = `${clock(film.currentTime)} / ${clock(d)}`; };
+const setPlay = v => {
+  if (!v) return film.pause();
+  if (film.ended) film.currentTime = 0;
+  film.play().catch(() => {});
+  if (song !== FILM_SONG) setSong(FILM_SONG); else tell('playVideo');
+  const st = stages[4]; st.scrollTo({ top: innerWidth > 1000 ? 0 : st.scrollTop + $('#screen').getBoundingClientRect().top - 74, behavior: 'smooth' });
 };
-const setPlay = v => { on = v; $('#play1').classList.toggle('off', v); $('#play2 svg').innerHTML = v ? PAUSE : PLAY; if (v) { if (ft >= TOTAL - .05) ft = 0; prevT = performance.now(); requestAnimationFrame(roll); } };
-const roll = t => { if (!on) return; ft = Math.min(TOTAL, ft + Math.min(.2, Math.max(0, t - prevT) / 1000)); prevT = t; paint(); if (ft >= TOTAL) { setPlay(false); petals(30); } else requestAnimationFrame(roll); };
-$('#play1').onclick = $('#play2').onclick = () => setPlay(!on);
-seek.oninput = () => { ft = seek.value / 1000 * TOTAL; paint(); };
+film.onplay = film.onpause = () => { const p = !film.paused; $('#play1').classList.toggle('off', p); $('#screen').classList.toggle('play', p); $('#play2 svg').innerHTML = p ? PAUSE : PLAY; };
+film.ontimeupdate = film.onloadedmetadata = paint; film.onended = () => { petals(30); stages[4].scrollTo({ top: 9999, behavior: 'smooth' }); };
+// Кідірткенде ән де тоқтайды; келесі бетке өткенде ән жалғаса береді
+$('#play1').onclick = $('#play2').onclick = () => { if (film.paused) setPlay(true); else { setPlay(false); if (song === FILM_SONG) tell('pauseVideo'); } };
+seek.oninput = () => { if (film.duration) film.currentTime = seek.value / 1000 * film.duration; };
+$('#full').onclick = () => { const s = $('#screen'); if (document.fullscreenElement) document.exitFullscreen(); else if (s.requestFullscreen) s.requestFullscreen().catch(() => {}); else film.webkitEnterFullscreen?.(); };
 paint(); leave[4] = () => setPlay(false);
 
 /* ---------- 6. Жүрек ---------- */
@@ -464,7 +462,7 @@ for (let i = 0; i < 340; i++) { const p = hx(rnd(0, 6.283), rnd(.93, 1)), q = hx
 tree.insertAdjacentHTML('beforeend', h);
 enter[7] = () => { tree.classList.remove('grow'); void tree.getBoundingClientRect(); tree.classList.add('grow'); };
 tree.onclick = () => petals(40);
-$('#again').onclick = () => { $('#to4').hidden = $('#to7').hidden = true; ft = 0; paint(); show(0); };
+$('#again').onclick = () => { $('#to4').hidden = $('#to7').hidden = true; film.currentTime = 0; show(0); };
 
 show(0); count();
 }
